@@ -1,31 +1,25 @@
-## EN
-The mod allows you to optimize the signs and beacons, thereby increasing your FPS.
-* Features of FeyTweaks:
-  + Sign optimization
-    - Fully hide the text on the signs at a distance (ON by default)
-    - Hiding text out of view (ON by default)
-    - Hiding the outline of glowing text (ON by default)
-    - Convert text outline to shadow: normal mode and fast mode [Beta]
-    - Fully hide the text glow effect at a distance
-    - Glow effect optimization [Beta]
-  + Beacon optimization
-    - Fully hide the beacon beams at a distance
-    - Hiding beams out of view (ON by default)
-    - Beacon beams optimization (ON by default)
 
+Installation information
+=======
 
-## RU
-Мод позволяет оптимизировать таблички и маяки, тем самым повышая ваш FPS. 
-* Все функции FeyTweaks
-  + Оптимизация табличек
-    - Полное скрытие текста на табличках на расстоянии (по-умолчанию ВКЛ)
-    - Скрытие текста вне поля зрения (по-умолчанию ВКЛ)
-    - Скрытие обводки светящегося текста (по-умолчанию ВКЛ)
-    - Преобразование обводки текста в тень (обычный/быстрый режим)
-    - Полное скрытие эффекта свечения текста на расстоянии
-    - Оптимизация эффекта свечения [Бета]
-  + Оптимизация маяков</summary>
-    - Полное скрытие лучей маяков на расстоянии
-    - Скрытие лучей маяков вне поля зрения (по-умолчанию ВКЛ)
-    - Оптимизация лучей маяков (по-умолчанию ВКЛ)
-    
+This template repository can be directly cloned to get you started with a new
+mod. Simply create a new repository cloned from this one, by following the
+instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+
+Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+
+If at any point you are missing libraries in your IDE, or you've run into problems you can
+run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
+{this does not affect your code} and then start the process again.
+
+Mapping Names:
+============
+By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
+in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
+license. For the latest license text, refer to the mapping file itself, or the reference copy here:
+https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+
+Additional Resources: 
+==========
+Community Documentation: https://docs.neoforged.net/  
+NeoForged Discord: https://discord.neoforged.net/
