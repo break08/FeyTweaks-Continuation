@@ -1,12 +1,16 @@
 modLoader="javafml" #mandatory
 loaderVersion="${loader_version_range}" #mandatory
 license="${mod_license}"
+issueTrackerURL="https://github.com/break08/FeyTweaks-Continuation/issues"
 
 [[mods]] #mandatory
 modId="${mod_id}" #mandatory
 version="${mod_version}" #mandatory
 displayName="${mod_name}" #mandatory
 authors="break08, feytox"
+credits="Credit to original FeyTweaks mod of Feytox"
+logoFile="assets/feytweaks/icon.png"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/feytweaks-continuation/"
 description='''
 A fork of FeyTweaks, optimize beacon and sign
 '''
@@ -28,5 +32,12 @@ file="META-INF/accesstransformer.cfg"
     modId="minecraft"
     type="required"
     versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId="midnightlib"
+    type="required"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
