@@ -54,6 +54,7 @@ public class FeytweaksClient implements ClientModInitializer {
     public static boolean isOnScreen(BeaconBlockEntity beaconBlockEntity) {
         BlockPos blockPos = beaconBlockEntity.getPos();
         Box box = new Box(blockPos.getX() - 1.0, blockPos.getY() - 1.0, blockPos.getZ() - 1.0, blockPos.getX() + 1.0, 319 - blockPos.getY(), blockPos.getZ() + 1.0);
+        if (frustum_ == null) return true;
         return frustum_.isVisible(box);
     }
 
@@ -63,6 +64,7 @@ public class FeytweaksClient implements ClientModInitializer {
 
     public static boolean isOnScreen(BlockPos blockPos) {
         Box box = new Box(blockPos.getX() - 1.0, blockPos.getY() - 1.0, blockPos.getZ() - 1.0, blockPos.getX() + 1.0, blockPos.getY() + 1.0, blockPos.getZ() + 1.0);
+        if (frustum_ == null) return true;
         return frustum_.isVisible(box);
     }
 

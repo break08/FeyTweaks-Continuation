@@ -31,7 +31,7 @@ public class BeaconBlockEntityRendererMixin {
     public void onRender(BeaconBlockEntityRenderState state, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, CameraRenderState cameraRenderState, CallbackInfo ci) {
         var level = MinecraftClient.getInstance().world;
         if (level != null && level.getBlockEntity(state.pos) instanceof BeaconBlockEntity beacon) {
-            if (FeytweaksClient.shouldRenderBeam(beacon) || (!FeytweaksClient.isOnScreen(beacon)
+            if (FeytweaksClient.frustum_ != null && FeytweaksClient.shouldRenderBeam(beacon) || (!FeytweaksClient.isOnScreen(beacon)
                     && FTConfig.beaconCulling)) {
                 System.out.println("Culled Beacon");
                 ci.cancel();

@@ -21,7 +21,7 @@ public class SignBlockEntityRendererMixin {
     at = @At("HEAD"), cancellable = true)
     public void onRender(SignBlockEntityRenderState state, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, CameraRenderState cameraRenderState, CallbackInfo ci) {
         var level = MinecraftClient.getInstance().world;
-        if (level != null && level.getBlockEntity(state.pos) instanceof SignBlockEntity sign) {
+        if (level != null && level.getBlockEntity(state.pos) instanceof SignBlockEntity sign && FeytweaksClient.frustum_ != null) {
             if (!FeytweaksClient.isOnScreen(sign) && FTConfig.signCulling && FTConfig.toggleMod) {
                 ci.cancel();
             }
