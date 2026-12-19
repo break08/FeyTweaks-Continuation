@@ -33,7 +33,6 @@ public class BeaconBlockEntityRendererMixin {
         if (level != null && level.getBlockEntity(state.pos) instanceof BeaconBlockEntity beacon) {
             if (FeytweaksClient.frustum_ != null && FeytweaksClient.shouldRenderBeam(beacon) || (!FeytweaksClient.isOnScreen(beacon)
                     && FTConfig.beaconCulling)) {
-                System.out.println("Culled Beacon");
                 ci.cancel();
             }
         }
