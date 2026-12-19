@@ -64,7 +64,12 @@ public class TextRendererMixin {
             matrix4f.translate(new Vector3f(0.0F, 0.0F, 0.0051F));
 
             TextRenderer.Drawer drawer = ((TextRenderer) (Object) this).new Drawer(vertexConsumers, x, y,
-                    TextRendererAccessor.callTweakTransparency(color), false, matrix4f, TextRenderer.TextLayerType.NORMAL, light);
+                    TextRendererAccessor.callTweakTransparency(color),
+                    false,
+                    matrix4f,
+                    TextRenderer.TextLayerType.NORMAL,
+                    light
+            );
             text.accept(drawer);
             drawer.drawLayer(0, x);
 

@@ -33,7 +33,7 @@ public class SignTextMixin implements SignTextPosition {
         if (signPos == null || player == null) return;
 
         if (FTConfig.toggleMod && FTConfig.hideGlow
-                && signPos.getSquaredDistance(player.getPos()) >= Math.pow(FTConfig.hideGlowDistance, 2)) {
+                && signPos.getSquaredDistance(player.getEntityPos()) >= Math.pow(FTConfig.hideGlowDistance, 2)) {
             cir.setReturnValue(false);
         }
     }

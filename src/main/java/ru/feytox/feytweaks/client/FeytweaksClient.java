@@ -70,7 +70,7 @@ public class FeytweaksClient implements ClientModInitializer {
         if (signPos == null || player == null) return true;
 
         return FTConfig.toggleMod && FTConfig.hideTexts
-                && signPos.getSquaredDistance(MinecraftClient.getInstance().player.getPos()) > Math.pow(FTConfig.textDistance, 2);
+                && signPos.getSquaredDistance(MinecraftClient.getInstance().player.getEntityPos()) > Math.pow(FTConfig.textDistance, 2);
     }
 
     public static boolean shouldRenderBeam(BeaconBlockEntity beaconBlockEntity) {
@@ -79,7 +79,7 @@ public class FeytweaksClient implements ClientModInitializer {
 
         BlockPos pos = beaconBlockEntity.getPos();
         return FTConfig.toggleMod && FTConfig.hideBeam
-                && squared2dDistanceTo(Vec3d.ofCenter(pos), player.getPos()) > Math.pow(FTConfig.beamDistance, 2);
+                && squared2dDistanceTo(Vec3d.ofCenter(pos), player.getEntityPos()) > Math.pow(FTConfig.beamDistance, 2);
     }
 
     private static double squared2dDistanceTo(Vec3d pos1, Vec3d pos2) {
