@@ -53,6 +53,6 @@ public class FTConfig extends MidnightConfig {
     public static boolean optimizeBeam = true;
 
     public static void init() {
-        FTConfig.init(FeytweaksClient.MOD_ID, FTConfig.class);
+        MidnightConfig.register(FeytweaksClient.MOD_ID, FTConfig.class);
     }
 }

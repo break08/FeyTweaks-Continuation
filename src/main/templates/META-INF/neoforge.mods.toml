@@ -20,7 +20,7 @@ file="META-INF/accesstransformer.cfg"
 [[dependencies."${mod_id}"]] #optional
     modId="neoforge" #mandatory
     type="required" #mandatory
-    versionRange="[${neo_version},)" #mandatory
+    versionRange="[0,)" #mandatory
     ordering="NONE"
     side="BOTH"
 

@@ -1,9 +1,9 @@
 package ru.feytox.feytweaks.mixin;
 
-import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.render.VertexConsumerProvider;
-import net.minecraft.text.OrderedText;
-import net.minecraft.util.DyeColor;
+import 	net.minecraft.client.gui.Font;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.DyeColor;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,57 +16,57 @@ import ru.feytox.feytweaks.client.FTConfig;
 import ru.feytox.feytweaks.mixin.accessors.TextRendererAccessor;
 
 
-@Mixin(TextRenderer.class)
+@Mixin(Font.class)
 public class TextRendererMixin {
 
-    @Inject(method = "drawWithOutline", at = @At("HEAD"), cancellable = true)
-    public void onDrawWithOutline(OrderedText text, float x, float y, int color, int outlineColor, Matrix4f matrix, VertexConsumerProvider vertexConsumers, int light, CallbackInfo ci) {
+    @Inject(method = "drawInBatch8xOutline", at = @At("HEAD"), cancellable = true)
+    public void onDrawWithOutline(FormattedCharSequence text, float x, float y, int color, int backgroundColor, Matrix4f matrix, MultiBufferSource bufferSource, int packedLightCoords, CallbackInfo ci) {
         if ((FTConfig.simpleGlow || FTConfig.fastGlowToShadow) && FTConfig.toggleMod) {
-            if (color == DyeColor.BLACK.getSignColor()) {
-                color = outlineColor;
+            if (color == DyeColor.BLACK.getTextColor()) {
+                color = backgroundColor;
             }
 
-            fDrawInternal(text, x, y, color, FTConfig.fastGlowToShadow, matrix, vertexConsumers, light);
+            feyTweaks_Continuation$fDrawInternal(text, x, y, color, FTConfig.fastGlowToShadow, matrix, bufferSource, packedLightCoords);
             ci.cancel();
         }
     }
 
     @Unique
-    private void fDrawInternal(OrderedText text, float x, float y, int color, boolean shadow, Matrix4f matrix, VertexConsumerProvider vertexConsumerProvider, int light) {
+    private void feyTweaks_Continuation$fDrawInternal(FormattedCharSequence text, float x, float y, int color, boolean shadow, Matrix4f matrix, MultiBufferSource vertexConsumerProvider, int light) {
         color = (color & -67108864) == 0 ? color | -16777216 : color;
         Matrix4f matrix4f = new Matrix4f(matrix);
-        TextRenderer textRenderer = ((TextRenderer)(Object) this);
+        Font textRenderer = ((Font)(Object) this);
         if (shadow) {
-            ((TextRendererAccessor) textRenderer).callDrawLayer(text, x, y, color, true, matrix, vertexConsumerProvider, TextRenderer.TextLayerType.NORMAL, 0, light);
+            ((TextRendererAccessor) textRenderer).callDrawLayer(text, x, y, color, true, matrix, vertexConsumerProvider, Font.DisplayMode.NORMAL, 0, light);
             matrix4f.translate(new Vector3f(0.0F, 0.0F, 0.03F));
         }
-        ((TextRendererAccessor) textRenderer).callDrawLayer(text, x, y, color, false, matrix, vertexConsumerProvider, TextRenderer.TextLayerType.NORMAL, 0, light);
+        ((TextRendererAccessor) textRenderer).callDrawLayer(text, x, y, color, false, matrix, vertexConsumerProvider, Font.DisplayMode.NORMAL, 0, light);
     }
 
 
-    @ModifyVariable(method = "drawWithOutline", at = @At("STORE"), ordinal = 5)
+    @ModifyVariable(method = "drawInBatch8xOutline", at = @At("STORE"), ordinal = 5)
     private int getOutlineRenderJ(int j) {
         return FTConfig.glowToShadow ? 1 : j;
     }
 
-    @ModifyVariable(method = "drawWithOutline", at = @At("STORE"), ordinal = 6)
+    @ModifyVariable(method = "drawInBatch8xOutline", at = @At("STORE"), ordinal = 6)
     private int getOutlineRenderK(int k) {
         return FTConfig.glowToShadow ? 1 : k;
     }
 
-    @Inject(method = "drawWithOutline", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/text/OrderedText;accept(Lnet/minecraft/text/CharacterVisitor;)Z",
+    @Inject(method = "drawInBatch8xOutline", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/util/FormattedCharSequence;accept(Lnet/minecraft/util/FormattedCharSink;)Z",
             ordinal = 1),
             cancellable = true)
-    private void optimizeOutline(OrderedText text, float x, float y, int color, int outlineColor, Matrix4f matrix, VertexConsumerProvider vertexConsumers, int light, CallbackInfo ci) {
+    private void optimizeOutline(FormattedCharSequence text, float x, float y, int color, int backgroundColor, Matrix4f matrix, MultiBufferSource bufferSource, int packedLightCoords, CallbackInfo ci) {
         if (FTConfig.optimizeGlow) {
             Matrix4f matrix4f = new Matrix4f(matrix);
             matrix4f.translate(new Vector3f(0.0F, 0.0F, 0.0051F));
 
-            TextRenderer.Drawer drawer = ((TextRenderer) (Object) this).new Drawer(vertexConsumers, x, y,
-                    TextRendererAccessor.callTweakTransparency(color), false, matrix4f, TextRenderer.TextLayerType.NORMAL, light);
+            Font.StringRenderOutput drawer = ((Font) (Object) this).new StringRenderOutput(bufferSource, x, y,
+                    TextRendererAccessor.callTweakTransparency(color), false, matrix4f, Font.DisplayMode.NORMAL, packedLightCoords);
             text.accept(drawer);
-            drawer.drawLayer(0, x);
+            drawer.finish(0, x);
 
             ci.cancel();
         }
