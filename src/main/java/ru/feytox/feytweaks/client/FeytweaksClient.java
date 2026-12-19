@@ -19,19 +19,24 @@ import net.minecraft.util.math.Vec3d;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 import ru.feytox.feytweaks.SignTextPosition;
-import ru.feytox.feytweaks.mixin.accessors.WorldRendererAccessor;
+import net.minecraft.util.Identifier;
 
 @Environment(EnvType.CLIENT)
 public class FeytweaksClient implements ClientModInitializer {
 
     public static final String MOD_ID = "feytweaks";
 
+    public static Frustum frustum_;
+
     @Override
     public void onInitializeClient() {
+        KeyBinding.Category CATEGORY = KeyBinding.Category.create(
+                Identifier.of(MOD_ID, "feytweaks_category")
+        );
         KeyBinding openConfigKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key." + MOD_ID + ".openConfigKey",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_UNKNOWN,
-                "feytweaks.midnightconfig.title"));
+                CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openConfigKey.wasPressed()) {
@@ -47,10 +52,9 @@ public class FeytweaksClient implements ClientModInitializer {
     }
 
     public static boolean isOnScreen(BeaconBlockEntity beaconBlockEntity) {
-        Frustum frustum = ((WorldRendererAccessor) MinecraftClient.getInstance().worldRenderer).getFrustum();
         BlockPos blockPos = beaconBlockEntity.getPos();
         Box box = new Box(blockPos.getX() - 1.0, blockPos.getY() - 1.0, blockPos.getZ() - 1.0, blockPos.getX() + 1.0, 319 - blockPos.getY(), blockPos.getZ() + 1.0);
-        return frustum.isVisible(box);
+        return frustum_.isVisible(box);
     }
 
     public static boolean isOnScreen(BlockEntity blockEntity) {
@@ -58,10 +62,8 @@ public class FeytweaksClient implements ClientModInitializer {
     }
 
     public static boolean isOnScreen(BlockPos blockPos) {
-        Frustum frustum = ((WorldRendererAccessor) MinecraftClient.getInstance().worldRenderer).getFrustum();
         Box box = new Box(blockPos.getX() - 1.0, blockPos.getY() - 1.0, blockPos.getZ() - 1.0, blockPos.getX() + 1.0, blockPos.getY() + 1.0, blockPos.getZ() + 1.0);
-        return frustum.isVisible(box);
-
+        return frustum_.isVisible(box);
     }
 
     public static boolean shouldRenderText(SignText signText) {

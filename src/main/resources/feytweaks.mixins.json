@@ -6,13 +6,13 @@
   "mixins": [
     "SignBlockEntityMixin",
     "SignTextMixin",
-    "accessors.TextRendererAccessor",
-    "accessors.WorldRendererAccessor"
+    "accessors.TextRendererAccessor"
   ],
   "client": [
     "BeaconBlockEntityRendererMixin",
     "SignBlockEntityRendererMixin",
-    "TextRendererMixin"
+    "TextRendererMixin",
+    "WorldRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

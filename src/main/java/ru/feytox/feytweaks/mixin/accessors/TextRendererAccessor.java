@@ -9,11 +9,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(TextRenderer.class)
 public interface TextRendererAccessor {
-    @Invoker
-    static int callTweakTransparency(int argb) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Invoker
-    float callDrawLayer(OrderedText text, float x, float y, int color, boolean shadow, Matrix4f matrix, VertexConsumerProvider vertexConsumerProvider, TextRenderer.TextLayerType layerType, int underlineColor, int light);
+    @Invoker("draw")
+    void callDrawLayer(OrderedText text, float x, float y, int color, boolean shadow, Matrix4f matrix, VertexConsumerProvider vertexConsumerProvider, TextRenderer.TextLayerType layerType, int underlineColor, int light);
 }

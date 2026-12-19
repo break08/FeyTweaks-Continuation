@@ -63,17 +63,26 @@ public class TextRendererMixin {
             Matrix4f matrix4f = new Matrix4f(matrix);
             matrix4f.translate(new Vector3f(0.0F, 0.0F, 0.0051F));
 
-            TextRenderer.Drawer drawer = ((TextRenderer) (Object) this).new Drawer(vertexConsumers, x, y,
-                    TextRendererAccessor.callTweakTransparency(color),
+            ((TextRenderer) (Object) this).draw(
+                    text,
+                    x,
+                    y,
+                    twerkTransparency(color),
                     false,
                     matrix4f,
+                    vertexConsumers,
                     TextRenderer.TextLayerType.NORMAL,
+                    0,
                     light
             );
-            text.accept(drawer);
-            drawer.drawLayer(0, x);
 
             ci.cancel();
         }
+    }
+
+    // i won't tweak, i twerkkkkkkkkkkkkk
+    @Unique
+    private static int twerkTransparency(int argb) {
+        return (argb & 0xFC000000) == 0 ? argb | 0xFF000000 : argb;
     }
 }
