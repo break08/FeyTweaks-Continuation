@@ -50,10 +50,10 @@ public class BeaconBlockEntityRendererMixin {
         tickDeltaRef.set(0);
     }
     @ModifyVariable(
-            method = "submitBeaconBeam(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/resources/Identifier;FFIIIFF)V",
+            method = "submitBeaconBeam",
             at = @At("HEAD"),
             argsOnly = true,
-            name = "animationTime")
+            ordinal = 1)
     private static float feytweaks$freezeBeam(float animationTime) {
         return 0.0F;
     }
