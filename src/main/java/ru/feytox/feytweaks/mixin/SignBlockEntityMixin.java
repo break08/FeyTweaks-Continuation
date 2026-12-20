@@ -9,17 +9,8 @@ import ru.feytox.feytweaks.SignTextPosition;
 
 @Mixin(SignBlockEntity.class)
 public class SignBlockEntityMixin {
-
-    @ModifyReturnValue(method = "getBackText", at = @At("RETURN"))
+    @ModifyReturnValue(method = "getText", at = @At("RETURN"))
     private SignText injectFtToBack(SignText original) {
-        if (!(original instanceof SignTextPosition signTextPosition)) return original;
-        SignBlockEntity it = ((SignBlockEntity) (Object) this);
-        signTextPosition.ft_setSignPosition(it.getBlockPos());
-        return (SignText) signTextPosition;
-    }
-
-    @ModifyReturnValue(method = "getFrontText", at = @At("RETURN"))
-    private SignText injectFtToFront(SignText original) {
         if (!(original instanceof SignTextPosition signTextPosition)) return original;
         SignBlockEntity it = ((SignBlockEntity) (Object) this);
         signTextPosition.ft_setSignPosition(it.getBlockPos());

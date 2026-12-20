@@ -30,7 +30,7 @@
   ],
   "depends": {
     "fabricloader": "*",
-    "minecraft": ">=26.1.2",
+    "minecraft": ">=26.3",
     "midnightlib": "*"
   }
 }

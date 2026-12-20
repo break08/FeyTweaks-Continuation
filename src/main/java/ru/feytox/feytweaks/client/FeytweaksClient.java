@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 import ru.feytox.feytweaks.SignTextPosition;
 
 @Environment(EnvType.CLIENT)
@@ -34,13 +33,13 @@ public class FeytweaksClient implements ClientModInitializer {
                 Identifier.fromNamespaceAndPath(MOD_ID, "feytweaks_category")
         );
         KeyMapping openConfigKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key." + MOD_ID + ".openConfigKey",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.UNKNOWN.getValue(),
                 CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openConfigKey.consumeClick()) {
-                client.setScreen(FTConfig.getScreen(client.screen, MOD_ID));
+                client.gui.setScreen(FTConfig.getScreen(client.gui.screen(), MOD_ID));
             }
         });
     }

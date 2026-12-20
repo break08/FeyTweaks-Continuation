@@ -10,9 +10,10 @@
   ],
   "client": [
     "BeaconBlockEntityRendererMixin",
+    "SectionOcclusionGraphMixin",
     "SignBlockEntityRendererMixin",
     "TextRendererMixin",
-    "WorldRendererMixin"
+    "TextFeatureRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
