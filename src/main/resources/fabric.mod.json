@@ -29,8 +29,8 @@
     "feytweaks.mixins.json"
   ],
   "depends": {
-    "fabric": "*",
-    "minecraft": "1.21.x",
+    "fabricloader": "*",
+    "minecraft": ">=26.1.2",
     "midnightlib": "*"
   }
 }
