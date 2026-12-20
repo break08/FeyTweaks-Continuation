@@ -1,11 +1,11 @@
 package ru.feytox.feytweaks.mixin;
 
-import net.minecraft.block.entity.SignText;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.text.OrderedText;
-import net.minecraft.text.Text;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.level.block.entity.SignText;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,24 +26,24 @@ public class SignTextMixin implements SignTextPosition {
     @Nullable
     private BlockPos ft_signPosition = null;
 
-    @Inject(method = "isGlowing", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "hasGlowingText", at = @At("HEAD"), cancellable = true)
     public void onIsGlowing(CallbackInfoReturnable<Boolean> cir) {
         BlockPos signPos = FeytweaksClient.getSignPos(((SignText)(Object) this));
-        ClientPlayerEntity player = MinecraftClient.getInstance().player;
+        LocalPlayer player = Minecraft.getInstance().player;
         if (signPos == null || player == null) return;
 
         if (FTConfig.toggleMod && FTConfig.hideGlow
-                && signPos.getSquaredDistance(player.getEntityPos()) >= Math.pow(FTConfig.hideGlowDistance, 2)) {
+                && signPos.distSqr(player.getOnPos()) >= Math.pow(FTConfig.hideGlowDistance, 2)) {
             cir.setReturnValue(false);
         }
     }
 
-    @Inject(method = "getOrderedMessages", at = @At("HEAD"), cancellable = true)
-    public void onGetOrderedMessages(boolean filterText, Function<Text, OrderedText> textOrderingFunction, CallbackInfoReturnable<OrderedText[]> cir) {
+    @Inject(method = "getRenderMessages", at = @At("HEAD"), cancellable = true)
+    public void onGetOrderedMessages(boolean filterText, Function<Component, FormattedCharSequence> textOrderingFunction, CallbackInfoReturnable<FormattedCharSequence[]> cir) {
         if (FeytweaksClient.shouldRenderText(((SignText)(Object) this))) {
-            OrderedText[] emptyRows = new OrderedText[4];
+            FormattedCharSequence[] emptyRows = new FormattedCharSequence[4];
             for (int i = 0; i < 4; i++) {
-                emptyRows[i] = OrderedText.EMPTY;
+                emptyRows[i] = FormattedCharSequence.EMPTY;
             }
 
             cir.setReturnValue(emptyRows);

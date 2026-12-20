@@ -10,6 +10,7 @@
   ],
   "client": [
     "BeaconBlockEntityRendererMixin",
+    "FontMixin",
     "SignBlockEntityRendererMixin",
     "TextRendererMixin",
     "WorldRendererMixin"
