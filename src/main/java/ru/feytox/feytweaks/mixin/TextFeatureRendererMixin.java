@@ -3,7 +3,6 @@ package ru.feytox.feytweaks.mixin;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.feature.TextFeatureRenderer;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.world.item.DyeColor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,11 +23,14 @@ public class TextFeatureRendererMixin {
         if ((FTConfig.simpleGlow || FTConfig.fastGlowToShadow) && FTConfig.toggleMod) {
             int color = content.color();
             int outlineColor = content.outlineColor();
-            if (color == DyeColor.BLACK.getTextColor()) {
+            boolean black = (content.color() == 0);
+            if (black && FTConfig.allowBlackColour) {
                 color = outlineColor;
+                fDrawInternal(font, content.string(), content.x(), content.y(), color, FTConfig.fastGlowToShadow, glyphRenderer);
             }
 
-            fDrawInternal(font, content.string(), content.x(), content.y(), color, FTConfig.fastGlowToShadow, glyphRenderer);
+            if (!black)
+                fDrawInternal(font, content.string(), content.x(), content.y(), color, FTConfig.fastGlowToShadow, glyphRenderer);
             ci.cancel();
         }
     }

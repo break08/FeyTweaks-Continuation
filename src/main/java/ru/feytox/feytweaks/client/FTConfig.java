@@ -35,6 +35,9 @@ public class FTConfig extends MidnightConfig {
     public static boolean fastGlowToShadow = false;
 
     @Entry
+    public static boolean allowBlackColour = false;
+
+    @Entry
     public static boolean optimizeGlow = false;
 
     @Comment
