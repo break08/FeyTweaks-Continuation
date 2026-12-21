@@ -1,6 +1,6 @@
 package ru.feytox.feytweaks.mixin;
 
-import 	net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.DyeColor;
