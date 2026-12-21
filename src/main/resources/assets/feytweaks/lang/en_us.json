@@ -11,7 +11,6 @@
   "feytweaks.midnightconfig.simpleGlow": "Always hide glow effect: ",
   "feytweaks.midnightconfig.glowToShadow": "Outline of glow effect -> Text shadow: ",
   "feytweaks.midnightconfig.fastGlowToShadow": "Outline of glow effect -> Text shadow + Optimization [Beta]: ",
-  "feytweaks.midnightconfig.allowBlackColour": "Allow Black Colour to have shadow when glow: ",
   "feytweaks.midnightconfig.hideGlow": "Hide glow effect in the distance: ",
   "feytweaks.midnightconfig.hideGlowDistance": "Min. distance to hide §nglow effect§r: ",
   "feytweaks.midnightconfig.optimizeGlow": "Glow optimization [Beta]: ",

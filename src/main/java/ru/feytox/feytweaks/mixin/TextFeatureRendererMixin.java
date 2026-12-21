@@ -23,8 +23,8 @@ public class TextFeatureRendererMixin {
         if ((FTConfig.simpleGlow || FTConfig.fastGlowToShadow) && FTConfig.toggleMod) {
             int color = content.color();
             int outlineColor = content.outlineColor();
-            boolean black = (content.color() == 0);
-            if (black && FTConfig.allowBlackColour) {
+            boolean black = (content.color() & 0xFFFFFF) == 0;
+            if (black) {
                 color = outlineColor;
                 fDrawInternal(font, content.string(), content.x(), content.y(), color, FTConfig.fastGlowToShadow, glyphRenderer);
             }

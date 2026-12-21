@@ -12,8 +12,8 @@
     "BeaconBlockEntityRendererMixin",
     "SectionOcclusionGraphMixin",
     "SignBlockEntityRendererMixin",
-    "TextRendererMixin",
-    "TextFeatureRendererMixin"
+    "TextFeatureRendererMixin",
+    "TextRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
