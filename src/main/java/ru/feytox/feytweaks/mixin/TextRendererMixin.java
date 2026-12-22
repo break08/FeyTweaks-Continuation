@@ -15,10 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ru.feytox.feytweaks.client.FTConfig;
 import ru.feytox.feytweaks.mixin.accessors.TextRendererAccessor;
 
-
 @Mixin(Font.class)
 public class TextRendererMixin {
-
     @Inject(method = "drawInBatch8xOutline", at = @At("HEAD"), cancellable = true)
     public void onDrawWithOutline(FormattedCharSequence text, float x, float y, int color, int backgroundColor, Matrix4f matrix, MultiBufferSource bufferSource, int packedLightCoords, CallbackInfo ci) {
         if ((FTConfig.simpleGlow || FTConfig.fastGlowToShadow) && FTConfig.toggleMod) {

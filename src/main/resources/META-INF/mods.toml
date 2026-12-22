@@ -22,22 +22,22 @@ config="${mod_id}.mixins.json"
 file="META-INF/accesstransformer.cfg"
 
 [[dependencies."${mod_id}"]] #optional
-    modId="neoforge" #mandatory
-    type="required" #mandatory
+    modId="forge" #mandatory
+    mandatory = true #mandatory
     versionRange="[0,)" #mandatory
     ordering="NONE"
     side="BOTH"
 
 [[dependencies."${mod_id}"]]
     modId="minecraft"
-    type="required"
+    mandatory = true
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies."${mod_id}"]]
     modId="midnightlib"
-    type="required"
+    mandatory = true
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"

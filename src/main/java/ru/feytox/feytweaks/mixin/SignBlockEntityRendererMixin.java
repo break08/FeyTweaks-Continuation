@@ -8,8 +8,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import ru.feytox.feytweaks.client.ClientEvents;
 import ru.feytox.feytweaks.client.FTConfig;
-import ru.feytox.feytweaks.client.FeytweaksClient;
 
 @Mixin(SignRenderer.class)
 public class SignBlockEntityRendererMixin {
@@ -17,7 +17,7 @@ public class SignBlockEntityRendererMixin {
     @Inject(method = "render(Lnet/minecraft/world/level/block/entity/SignBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
     at = @At("HEAD"), cancellable = true)
     public void onRender(SignBlockEntity blockEntity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay, CallbackInfo ci) {
-        if (!FeytweaksClient.isOnScreen(blockEntity) && FTConfig.signCulling && FTConfig.toggleMod) {
+        if (!ClientEvents.isOnScreen(blockEntity) && FTConfig.signCulling && FTConfig.toggleMod) {
             ci.cancel();
         }
     }

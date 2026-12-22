@@ -1,14 +1,13 @@
 package ru.feytox.feytweaks;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import ru.feytox.feytweaks.client.FTConfig;
-import ru.feytox.feytweaks.client.FeytweaksClient;
 
-@Mod(value = FeytweaksClient.MOD_ID)
+@Mod(value = Feytweaks.MOD_ID)
 public class Feytweaks{
-    public Feytweaks(IEventBus eventBus, ModContainer container) {
+    public static final String MOD_ID = "feytweaks";
+    public Feytweaks(FMLJavaModLoadingContext context) {
         FTConfig.init();
     }
 }

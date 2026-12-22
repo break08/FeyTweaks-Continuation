@@ -14,21 +14,20 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import ru.feytox.feytweaks.SignTextPosition;
+import ru.feytox.feytweaks.client.ClientEvents;
 import ru.feytox.feytweaks.client.FTConfig;
-import ru.feytox.feytweaks.client.FeytweaksClient;
 
 import java.util.function.Function;
 
 @Mixin(SignText.class)
 public class SignTextMixin implements SignTextPosition {
-
     @Unique
     @Nullable
     private BlockPos ft_signPosition = null;
 
     @Inject(method = "hasGlowingText", at = @At("HEAD"), cancellable = true)
-    public void onIsGlowing(CallbackInfoReturnable<Boolean> cir) {
-        BlockPos signPos = FeytweaksClient.getSignPos(((SignText)(Object) this));
+    public void onIsGlowingText(CallbackInfoReturnable<Boolean> cir) {
+        BlockPos signPos = ClientEvents.getSignPos(((SignText)(Object) this));
         LocalPlayer player = Minecraft.getInstance().player;
         if (signPos == null || player == null) return;
 
@@ -39,12 +38,13 @@ public class SignTextMixin implements SignTextPosition {
     }
 
     @Inject(method = "getRenderMessages", at = @At("HEAD"), cancellable = true)
-    public void onGetOrderedMessages(boolean filterText, Function<Component, FormattedCharSequence> textOrderingFunction, CallbackInfoReturnable<FormattedCharSequence[]> cir) {
-        if (FeytweaksClient.shouldRenderText(((SignText)(Object) this))) {
+    public void onUpdateSign(boolean filterText, Function<Component, FormattedCharSequence> textOrderingFunction, CallbackInfoReturnable<FormattedCharSequence[]> cir) {
+        if (ClientEvents.shouldHasText(((SignText)(Object) this))) {
             FormattedCharSequence[] emptyRows = new FormattedCharSequence[4];
-            for (int i = 0; i < 4; i++) {
-                emptyRows[i] = FormattedCharSequence.EMPTY;
-            }
+            emptyRows[0] = FormattedCharSequence.EMPTY;
+            emptyRows[1] = FormattedCharSequence.EMPTY;
+            emptyRows[2] = FormattedCharSequence.EMPTY;
+            emptyRows[3] = FormattedCharSequence.EMPTY;
 
             cir.setReturnValue(emptyRows);
         }
